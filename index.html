@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Top Notch 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg:#160b33;
+  --ink:#fff6e8;
+  --gold:#ffc857;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.45 Outfit,system-ui,sans-serif;
+  text-align:center;
+}
+h1,h2 {
+  font-family:Bungee,Impact,sans-serif;
+  line-height:1.15;
+}
+canvas#game {
+  display:block;
+  margin:8px auto;
+  max-width:100%;
+  max-height:86vh;
+  border-radius:12px;
+  touch-action:none;
+  user-select:none;
+}
+.ov {
+  position:fixed;
+  inset:0;
+  display:flex;
+  overflow:auto;
+  padding:20px;
+  z-index:2;
+  background:#160b33e6;
+}
+.box {
+  margin:auto;
+  max-width:520px;
+}
+.pass {
+  border:3px dashed var(--gold);
+  border-radius:18px;
+  padding:20px;
+}
+button {
+  font:700 18px Outfit,system-ui,sans-serif;
+  background:var(--gold);
+  color:#160b33;
+  border:0;
+  border-radius:10px;
+  padding:13px 20px;
+  margin-top:16px;
+  cursor:pointer;
+}
+.six,.seven {
+  animation:sway .9s ease-in-out infinite alternate;
+}
+.seven {
+  animation-direction:alternate-reverse;
+}
+.pass {
+  position:relative;
+  border:0;
+  padding:22px 10px;
+  color:#160b33;
+  background:radial-gradient(circle at 15% 30%,#ff9a3c,transparent 45%),radial-gradient(circle at 85% 15%,#4ec5ff,transparent 45%),radial-gradient(circle at 50% 75%,#fff27a,transparent 45%),radial-gradient(circle at 90% 85%,#7b6cff,transparent 50%),#ff7b9c;
+}
+.pass i {
+  position:absolute;
+  font-size:38px;
+  color:#fff;
+  font-style:normal;
+}
+.unsub {
+  display:inline-block;
+  background:#fff;
+  border:3px solid #160b33;
+  border-radius:10px;
+  padding:6px 12px;
+  font:20px Bungee,Impact,sans-serif;
+}
+.unsub b {
+  color:#1d55c9;
+}
+.row {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:14px 0;
+}
+.cat {
+  width:26%;
+  animation:scuba 1.2s ease-in-out infinite;
+}
+.cat:last-child {
+  animation-delay:-.6s;
+}
+.wave {
+  animation:sway .3s infinite alternate;
+}
+.badge {
+  display:inline-block;
+  background:#ffd1dc;
+  color:#d81b60;
+  border-radius:50%;
+  padding:22px 12px;
+  width:130px;
+  height:130px;
+  font:16px/1.3 Bungee,Impact,sans-serif;
+  transform:rotate(-8deg);
+  box-shadow:0 0 0 5px #fff;
+}
+.pass p {
+  font-weight:700;
+  margin:14px 8px 0;
+}
+.pass+button {
+  border:4px solid #160b33;
+  font:22px Bungee,Impact,sans-serif;
+}
+#fx {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:3;
+}
+
+@keyframes sway{from{transform:translateY(-18px)}to{transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.six,.seven{animation:none}}
+@keyframes scuba{0%,100%{transform:translate(-5px,-10px) rotate(-10deg)}25%{transform:translate(5px,4px) rotate(10deg)}50%{transform:translate(-5px,16px) rotate(-10deg)}75%{transform:translate(5px,4px) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.cat,.wave{animation:none}}
+.pass h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
+</style>
+</head>
+<body>
+  <canvas id="game" width="480" height="640" aria-label="Tap or press space to flap"></canvas>
+
+  <div class="ov" id="overlay">
+    <div class="box" id="box">
+      <svg width="0" height="0" style="position:absolute">
+        <symbol id="hand" overflow="visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M62 34H34L4 24M34 33L2 34M34 37L10 45M36 28L25 8" stroke="#160b33" stroke-width="15"/>
+          <path d="M62 34H34L4 24M34 33L2 34M34 37L10 45M36 28L25 8" stroke="#fff" stroke-width="9"/>
+        </symbol>
+        <symbol id="cat" viewBox="0 0 100 120">
+          <path d="M20 45L18 8L40 24H62L84 8L80 45Q92 112 50 112T20 45" fill="#5b3fa6" stroke="#160b33" stroke-width="4"/>
+          <rect x="24" y="36" width="52" height="24" rx="12" fill="#9ff3ff" stroke="#160b33" stroke-width="4"/>
+          <circle cx="39" cy="48" r="4" fill="#160b33"/><circle cx="61" cy="48" r="4" fill="#160b33"/>
+          <path d="M28 90Q22 66 48 66" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+          <path class="wave" d="M74 82L94 52" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+        </symbol>
+      </svg>
+      <div class="pass">
+        <i style="left:4%;top:3%">✦</i><i style="right:6%;top:5%">☆</i>
+        <i style="left:7%;bottom:4%">♡</i><i style="right:5%;bottom:8%">✦</i>
+        <h1>TOP NOTCH 2027</h1>
+        <div class="unsub">UNSUBSCRIBE 👆 <b>2026</b></div>
+        <div class="row">
+          <svg class="cat" viewBox="0 0 100 120"><use href="#cat"/></svg>
+          <svg viewBox="0 0 180 120" style="width:46%" font-family="Bungee,sans-serif" font-size="42" fill="#160b33">
+            <g class="six"><text x="22" y="52">6</text><use href="#hand" transform="translate(6 62)"/></g>
+            <g class="seven"><text x="130" y="52">7</text><use href="#hand" transform="translate(174 62) scale(-1 1)"/></g>
+          </svg>
+          <svg class="cat" viewBox="0 0 100 120"><use href="#cat"/></svg>
+        </div>
+        <div class="badge">MAIN<br>CHARACTER<br>ENERGY</div>
+        <p>unsubscribe from 2026 and renew your VIP pass for 2027 with main character energy , lets clockk it gangg</p>
+      </div>
+      <audio id="music" src="intro.mp3" loop preload="auto"></audio>
+      <button id="sound">🔊 Tap for sound</button>
+      <button id="start">Enter ↵ 2027</button>
+    </div>
+  </div>
+  <canvas id="fx"></canvas>
+
+  <script>
+// Game text and tuning values.
+const OBSTACLES = [
+  { name: 'Low CGPA', line: 'CGPA is down, you are not.' },
+  { name: 'Low attendance', line: '75% who? Survived.' },
+  { name: 'Mass bunk', line: 'Skipped the bunk drama.' },
+  { name: 'Incomplete practical file', line: 'File submitted. Legend.' },
+  { name: '10+ hr screen time', line: 'Screen down, chin up.', effect: 'fog' },
+  { name: 'Hours-long commute', line: 'Metro warrior.', effect: 'long' },
+  { name: 'Class got cancelled', line: 'Came all this way for nothing.', effect: 'vanish' }
+];
+const HABITS = ['Lock in', 'Save money', 'Sleep well', 'Build a project', 'Ask for help', 'Move your body', 'Ship it'];
+const HAND_PATH = 'M62 34H34L4 24M34 33L2 34M34 37L10 45M36 28L25 8';
+const PLAYER_X = 120;
+const GAP = 210;
+const GRAVITY = 0.34;
+const FLAP_SPEED = -6.5;
+const SPEEDS = [2.7, 3.2];
+</script>
+  <script>
+// Sound and fireworks.
+let audio;
+function beep(frequency) {
+  try {
+    audio = audio || new AudioContext();
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    tone.frequency.value = frequency;
+    volume.gain.value = 0.04;
+    tone.connect(volume).connect(audio.destination);
+    tone.start();
+    tone.stop(audio.currentTime + 0.08);
+  } catch (error) { /* The game still works without sound. */ }
+}
+
+const fxCanvas = document.getElementById('fx');
+const fx = fxCanvas.getContext('2d');
+let sparks = [];
+let fireworksOn = true;
+
+function burst() {
+  const x = Math.random() * fxCanvas.width;
+  const y = Math.random() * fxCanvas.height * 0.6;
+  const hue = Math.random() * 360;
+  for (let i = 0; i < 40; i++) {
+    const angle = (i / 40) * Math.PI * 2;
+    const speed = Math.random() * 3 + 1;
+    sparks.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 60, hue });
+  }
+}
+
+function drawFireworks() {
+  if (fxCanvas.width !== innerWidth || fxCanvas.height !== innerHeight) {
+    fxCanvas.width = innerWidth;
+    fxCanvas.height = innerHeight;
+  }
+  fx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+  if (fireworksOn && Math.random() < 0.05) burst();
+  sparks = sparks.filter((spark) => spark.life-- > 0);
+  for (const spark of sparks) {
+    spark.x += spark.vx;
+    spark.y += spark.vy;
+    spark.vy += 0.04;
+    fx.fillStyle = `hsla(${spark.hue}, 100%, 65%, ${spark.life / 60})`;
+    fx.fillRect(spark.x, spark.y, 3, 3);
+  }
+}
+</script>
+  <script>
+// Everything painted on the game canvas.
+const ctx = document.getElementById('game').getContext('2d');
+
+function write(text, x, y, size, color = '#fff6e8', maxWidth = 440) {
+  ctx.font = `700 ${size}px Outfit, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = color;
+  const lines = [''];
+  for (const word of text.split(' ')) {
+    const last = lines.length - 1;
+    if (lines[last] && ctx.measureText(lines[last] + word).width > maxWidth) lines.push(word + ' ');
+    else lines[last] += word + ' ';
+  }
+  lines.forEach((line, i) => ctx.fillText(line.trim(), x, y + i * size * 1.15, maxWidth));
+}
+
+function drawBackground(level) {
+  ctx.fillStyle = level ? '#082b45' : '#3b1650';
+  ctx.fillRect(0, 0, 480, 640);
+  ctx.fillStyle = level ? '#4ee6ff26' : '#ff5fa226';
+  for (let i = 0; i < 10; i++) ctx.fillRect(i * 52, 560 - ((i * 67) % 150), 40, 240);
+}
+
+function drawPipe(pipe, level) {
+  const bottom = pipe.top + GAP;
+  ctx.globalAlpha = pipe.gone ? 0.2 : 1;
+  ctx.fillStyle = level ? '#146c78' : '#7a2a63';
+  ctx.fillRect(pipe.x, 0, pipe.width, pipe.top);
+  ctx.fillRect(pipe.x, bottom, pipe.width, 640);
+  ctx.fillStyle = '#ffc857';
+  ctx.fillRect(pipe.x - 4, pipe.top - 10, pipe.width + 8, 10);
+  ctx.fillRect(pipe.x - 4, bottom, pipe.width + 8, 10);
+  const labelY = pipe.top > 180 ? pipe.top - 90 : bottom + 40;
+  write(pipe.name, pipe.x + pipe.width / 2, labelY, 17, '#fff', 84);
+  ctx.globalAlpha = 1;
+}
+
+function drawHands(y, time) {
+  const path = new Path2D(HAND_PATH);
+  const sway = Math.sin(time / 140) * 5;
+  for (const [side, number, offset] of [[1, '6', sway], [-1, '7', -sway]]) {
+    ctx.save();
+    ctx.translate(PLAYER_X - side * 31, y - 14 + offset);
+    ctx.scale(side * 0.48, 0.48);
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#160b33';
+    ctx.lineWidth = 15;
+    ctx.stroke(path);
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 9;
+    ctx.stroke(path);
+    ctx.restore();
+    write(number, PLAYER_X - side * 18, y - 14 + offset, 20);
+  }
+}
+
+function drawOrb(pipe, habit) {
+  const x = pipe.x + pipe.width / 2;
+  ctx.fillStyle = '#ffc857';
+  ctx.beginPath();
+  ctx.arc(x, pipe.top + GAP / 2, 15, 0, Math.PI * 2);
+  ctx.fill();
+  write(habit, x, pipe.top + GAP / 2 + 35, 13, '#ffc857', 120);
+}
+
+function drawFog() {
+  const fog = ctx.createLinearGradient(150, 0, 420, 0);
+  fog.addColorStop(0, '#cfd8ff00');
+  fog.addColorStop(1, '#cfd8ffdd');
+  ctx.fillStyle = fog;
+  ctx.fillRect(150, 0, 330, 640);
+}
+</script>
+  <script>
+// Game state, rules and screens.
+const overlay = document.getElementById('overlay');
+const box = document.getElementById('box');
+let level = 0, xp = 0, levelStartXp = 0;
+let hearts, player, pipes, spawned, passed, shield;
+let running = false, message = '', lastTime = 0, countdownTimer;
+
+const music = document.getElementById('music');
+const soundButton = document.getElementById('sound');
+
+// Browsers only allow sound after a tap or key press.
+soundButton.addEventListener('click', () => {
+  if (music.paused) music.play();
+  else music.pause();
+});
+music.addEventListener('play', () => { soundButton.textContent = '🔇 Mute'; });
+music.addEventListener('pause', () => { soundButton.textContent = '🔊 Tap for sound'; });
+
+function showScreen(html, label, onClick) {
+  running = false;
+  box.innerHTML = html;
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.onclick = onClick;
+  box.append(button);
+  overlay.style.display = 'flex';
+}
+
+function startLevel() {
+  overlay.style.display = 'none';
+  fireworksOn = false;
+  levelStartXp = xp;
+  hearts = 3;
+  player = { y: 300, speed: -6 };
+  pipes = [];
+  spawned = passed = shield = 0;
+  message = 'Tap or press space to flap';
+  running = true;
+}
+
+function flap() {
+  if (!running) return;
+  player.speed = FLAP_SPEED;
+  beep(500);
+}
+
+function loseHeart() {
+  if (shield > 0) return;
+  hearts--;
+  shield = 80; // frames of safety after a hit
+  message = 'Ouch. Keep going!';
+  beep(120);
+  if (hearts) return;
+  showScreen('<h2>Backlog!</h2><p>Reattempts are allowed.</p>', 'Fly again', () => {
+    xp = levelStartXp;
+    startLevel();
+  });
+}
+
+function finishLevel() {
+  beep(900);
+  if (level === 0) {
+    level = 1;
+    showScreen('<h1>Portal unlocked</h1><p>Now fly into 2027. Gold orbs are new habits.</p>', 'Enter 2027', startLevel);
+  } else {
+    startCountdown();
+  }
+}
+
+function spawnPipe() {
+  const obstacle = OBSTACLES[spawned++];
+  const width = obstacle.effect === 'long' ? 180 : 90;
+  pipes.push({ ...obstacle, width, x: 500, top: 80 + Math.random() * 250 });
+}
+
+function updatePipe(pipe, index, frames) {
+  pipe.x -= SPEEDS[level] * frames;
+  if (pipe.effect === 'vanish' && pipe.x < 190 && !pipe.gone) {
+    pipe.gone = true;
+    message = 'Class cancelled!';
+  }
+  const overlaps = pipe.x < PLAYER_X + 15 && pipe.x + pipe.width > PLAYER_X - 15;
+  const outsideGap = player.y - 13 < pipe.top || player.y + 13 > pipe.top + GAP;
+  if (running && !pipe.gone && overlaps && outsideGap) loseHeart();
+
+  const nearOrb = Math.abs(pipe.x + pipe.width / 2 - PLAYER_X) < 25 && Math.abs(player.y - pipe.top - GAP / 2) < 40;
+  if (running && level && !pipe.collected && nearOrb) {
+    pipe.collected = true;
+    xp += 50;
+    message = '+ ' + HABITS[index];
+    beep(800);
+  }
+  if (running && !pipe.done && pipe.x + pipe.width < PLAYER_X - 15) {
+    pipe.done = true;
+    passed++;
+    xp += 50;
+    if (!level) message = pipe.line;
+    if (passed === OBSTACLES.length) finishLevel();
+  }
+}
+
+function update(frames) {
+  player.speed += GRAVITY * frames;
+  player.y += player.speed * frames;
+  shield -= frames;
+  if (player.y > 625) {
+    player.y = 625;
+    player.speed = -8;
+    loseHeart();
+  }
+  if (player.y < 15) {
+    player.y = 15;
+    player.speed = 0;
+  }
+  const newest = pipes[pipes.length - 1];
+  if (spawned < OBSTACLES.length && (!newest || newest.x + newest.width < 290)) spawnPipe();
+  pipes.forEach((pipe) => updatePipe(pipe, OBSTACLES.findIndex((o) => o.name === pipe.name), frames));
+}
+
+function render(time) {
+  drawBackground(level);
+  if (!player) return;
+  for (const pipe of pipes) {
+    drawPipe(pipe, level);
+    if (level && !pipe.collected) drawOrb(pipe, HABITS[OBSTACLES.findIndex((o) => o.name === pipe.name)]);
+  }
+  if (!(shield > 0 && shield % 12 < 6)) drawHands(player.y, time);
+  if (pipes.some((p) => p.effect === 'fog' && !p.done && p.x < 420)) drawFog();
+  write(`${level ? 'The Reboot 2027' : 'The Rewind 2026'}   ${passed}/${OBSTACLES.length}`, 240, 28, 18);
+  write(`${'❤️'.repeat(hearts)}   XP ${xp}`, 240, 54, 18);
+  write(message, 240, 610, 18, '#ffc857');
+}
+
+function startCountdown() {
+  let count = 3;
+  showScreen('<h1 id="count">3</h1>', 'Skip', showFinale);
+  countdownTimer = setInterval(() => {
+    beep(500);
+    if (--count) document.getElementById('count').textContent = count;
+    else showFinale();
+  }, 900);
+}
+
+function showFinale() {
+  clearInterval(countdownTimer);
+  fireworksOn = true;
+  showScreen(`<h1>WELCOME TO 2027</h1>
+    <h2>step into 2027 with pure main character energy<br>Clock it gangg ✨</h2>
+    <p>You collected ${xp} XP and dodged every excuse 2026 had.</p>`, 'Play again', () => location.reload());
+}
+
+function loop(time) {
+  const frames = Math.min((time - lastTime) / 16.7 || 1, 3);
+  lastTime = time;
+  if (running) update(frames);
+  render(time);
+  drawFireworks();
+  requestAnimationFrame(loop);
+}
+
+addEventListener('keydown', (event) => {
+  if (!running || !['Space', 'ArrowUp'].includes(event.code)) return;
+  event.preventDefault();
+  if (!event.repeat) flap();
+});
+document.getElementById('game').addEventListener('pointerdown', flap);
+document.getElementById('start').addEventListener('click', (event) => {
+  event.target.blur();
+  music.pause();
+  startLevel();
+});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
