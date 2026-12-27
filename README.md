@@ -20,19 +20,6 @@ Fly past everyday engineering-college struggles, collect better habits and reach
 ## Technology
 HTML5 Canvas, CSS animations, inline SVG, vanilla JavaScript, Web Audio API and Google Fonts. No build step.
 
-## Architecture and structure
-`game.js` runs one animation loop: update the state, then render it.
-
-```
-index.html       intro screen and page layout
-assets/intro.mp3 intro music
-css/style.css    styling and intro animations
-js/config.js     text and tuning values
-js/effects.js    sound and fireworks
-js/draw.js       canvas drawing
-js/game.js       rules, screens and game loop
-screenshots/     images used below
-```
 
 ## Run locally
 Download the repository and open `index.html` in a modern browser.
